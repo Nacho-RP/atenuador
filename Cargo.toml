@@ -1,0 +1,21 @@
+[package]
+name = "atenuador"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Atenuador de pantalla para KDE/Wayland (capa negra semitransparente con icono en la bandeja)"
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+rustix = { version = "1", features = ["event"] }
+# Bandeja (StatusNotifierItem). Sin tokio: runtime ligero async-io + API bloqueante.
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

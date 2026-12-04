@@ -1,0 +1,12 @@
+/target/
+
+# Credenciales, configuración local y archivos temporales
+.env
+.env.*
+!.env.example
+*.log
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
