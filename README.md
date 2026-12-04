@@ -1,21 +1,23 @@
 # atenuador
 
-Atenuador de pantalla para Linux y Wayland, controlado desde la bandeja del
-sistema. Superpone una capa negra semitransparente que deja pasar los clics y
-permite elegir una opacidad del 30 al 80 %.
+English | [Español](README.es.md)
 
-## Requisitos
+A screen dimmer for Linux and Wayland, controlled from the system tray. It
+adds a translucent black overlay that lets pointer events pass through, with
+opacity levels from 30 to 80%.
 
-- Un compositor Wayland que ofrezca `wlr-layer-shell`, `wp_viewporter` y
-  `wp_single_pixel_buffer`, además de `wl_compositor` versión 4. Está pensado
-  para KDE Plasma/KWin; la disponibilidad de los protocolos depende del compositor.
-- Una bandeja compatible con StatusNotifierItem y un bus D-Bus de sesión.
-- Rust y Cargo actuales. Las dependencias de `Cargo.lock` declaran requisitos
-  de hasta Rust 1.89; la compilación se comprueba con Rust 1.100.
-- Un compilador C, `pkg-config` y la biblioteca de desarrollo de Wayland
-  (`wayland` en Arch Linux o `libwayland-dev` en Debian/Ubuntu).
+## Requirements
 
-## Compilar e instalar
+- A Wayland compositor providing `wlr-layer-shell`, `wp_viewporter`,
+  `wp_single_pixel_buffer`, and `wl_compositor` version 4. Designed for KDE
+  Plasma/KWin; protocol availability depends on the compositor.
+- A StatusNotifierItem-compatible tray and a session D-Bus.
+- A current Rust toolchain and Cargo. Locked dependencies declare requirements
+  up to Rust 1.89; builds have been checked with Rust 1.100.
+- A C compiler, `pkg-config`, and Wayland development libraries (`wayland` on
+  Arch Linux or `libwayland-dev` on Debian/Ubuntu).
+
+## Build and install
 
 ```sh
 cargo build --release --locked
@@ -23,37 +25,36 @@ install -d "$HOME/.local/bin"
 install -m 755 target/release/atenuador "$HOME/.local/bin/atenuador"
 ```
 
-También se incluye `./install.sh`, que compila en modo release e instala en
-`~/.local/bin`. Se puede elegir otro destino con `DEST_DIR=/ruta ./install.sh`.
-El directorio elegido debe estar en `PATH`.
+Alternatively, run `./install.sh` to build in release mode and install into
+`~/.local/bin`. Set `DEST_DIR=/path ./install.sh` to choose another destination.
+Make sure the destination is on your `PATH`.
 
-## Uso
+## Usage
 
-Ejecuta `atenuador` dentro de tu sesión Wayland:
+Run `atenuador` inside your Wayland session:
 
-- Clic izquierdo en el icono: activar o desactivar la capa.
-- Menú contextual: elegir 30, 40, 50, 60, 70 u 80 %, o salir.
-- Al arrancar, la capa está desactivada y el nivel seleccionado es 30 %.
+- Left-click the tray icon to enable or disable dimming.
+- Open its context menu to choose 30, 40, 50, 60, 70, or 80% opacity, or quit.
+- The overlay starts disabled, with 30% selected.
 
-Para iniciarlo con Plasma, añade el ejecutable en la configuración de
-autoarranque de la sesión.
+To start it with Plasma, add the installed executable to your session's
+autostart settings. Tray labels are currently in Spanish.
 
-## Funcionamiento y límites
+## How it works and limitations
 
-La superficie usa la capa `Overlay`, una región de entrada vacía y ningún foco
-de teclado. Se dibuja un píxel negro con alfa y se escala mediante
-`wp_viewporter`. El bucle espera eventos de Wayland y de la bandeja con `poll()`.
+The surface uses the `Overlay` layer, an empty input region, and no keyboard
+focus. A single black pixel with alpha is scaled using `wp_viewporter`. The
+main loop waits for Wayland and tray events with `poll()`.
 
-La atenuación es visual: no cambia la retroiluminación del monitor ni garantiza
-un ahorro de energía. Se crea una sola superficie en la salida que elija el
-compositor; no se implementa cobertura de todos los monitores. No hay soporte
-X11 en esta versión.
+This is visual dimming: it does not change the monitor's backlight or guarantee
+energy savings. It creates one surface on the output chosen by the compositor;
+covering every monitor is not implemented. This version does not support X11.
 
-El código no implementa conexiones a Internet, telemetría ni almacenamiento de
-configuración. El icono se genera en memoria; no se incluyen imágenes externas.
+The application does not implement Internet connections, telemetry, or persistent
+settings. Its icon is generated in memory; no external images are bundled.
 
-## Licencia
+## License
 
-La licencia del código propio está pendiente de elección. El proyecto todavía
-no concede una licencia de código abierto. Las dependencias conservan sus
-licencias; el inventario está en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The project's own code is licensed under the [MIT License](LICENSE).
+Dependencies retain their own licenses; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
